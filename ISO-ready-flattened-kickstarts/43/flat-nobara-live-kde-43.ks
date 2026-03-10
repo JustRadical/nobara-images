@@ -10,12 +10,10 @@ lang en_US.UTF-8
 network  --bootproto=dhcp --device=link --activate
 # Shutdown after installation
 shutdown
-repo --name="nobara" --baseurl=https://usw.nobaraproject.org/rolling/fedora --cost=99
-repo --name="nobara-updates" --baseurl=https://usw.nobaraproject.org/rolling/nobara-updates --cost=98
-repo --name="nobara-appstream" --baseurl=https://usw.nobaraproject.org/rolling/appstream
+repo --name="nobara" --metalink=https://mirrors.fedoraproject.org/metalink?repo=fedora-$releasever&arch=$basearch --cost=99
+repo --name="nobara-updates" --metalink=https://mirrors.fedoraproject.org/metalink?repo=updates-released-f$releasever&arch=$basearch --cost=98
+repo --name="nobara-aarch64-copr" --baseurl=https://download.copr.fedorainfracloud.org/results/radical1/nobara-43-aarch64/fedora-$releasever-$basearch/
 repo --name="brave" --baseurl=https://brave-browser-rpm-release.s3.brave.com/$basearch
-repo --name="nobara-media" --baseurl=https://rpm.pika-os.com/nobara/media
-repo --name="nobara-rocm" --baseurl=https://use.nobaraproject.org/rolling/rocm/
 # Root password
 rootpw --iscrypted --lock locked
 # SELinux configuration
@@ -25,7 +23,7 @@ services --disabled="sshd,custom-device-pollrates" --enabled="NetworkManager,inp
 # System timezone
 timezone US/Eastern
 # Use network installation
-url --url="https://usw.nobaraproject.org/rolling/fedora"
+url --mirrorlist=https://mirrors.fedoraproject.org/mirrorlist?repo=fedora-$releasever&arch=$basearch
 # X Window System configuration information
 xconfig  --startxonboot
 # System bootloader configuration
@@ -194,7 +192,7 @@ NetworkManager-openconnect
 NetworkManager-pptp
 NetworkManager-vpnc
 NetworkManager-openvpn
-NetworkManager-libnm.x86_64
+NetworkManager-libnm
 NetworkManager
 NetworkManager-libreswan
 NetworkManager-wwan
@@ -205,7 +203,6 @@ NetworkManager-team
 NetworkManager-ppp
 NetworkManager-adsl
 NetworkManager-config-connectivity-fedora
-NetworkManager-libnm.i686
 PackageKit-command-not-found
 adwaita-gtk2-theme
 akonadi-server
@@ -346,9 +343,7 @@ logrotate
 lsof
 mailcap
 man-pages
-mcelog
 mdadm
-microcode_ctl
 mtr
 net-tools
 nmap-ncat
@@ -403,41 +398,31 @@ falcond
 nobara-release-kde
 fedora-repos
 ffmpegthumbs
-flac-libs.i686
-flac-libs.x86_64
+flac-libs
 flatpak
 flatpost
 foomatic
 fuse
-gamemode.i686
-gamemode.x86_64
+gamemode
 gamescope
 gcc-gfortran
 ghc-mountpoints
 glibc-all-langpacks
 goverlay
 grubby
-gstreamer1.i686
-gstreamer1-plugins-bad-free-extras.i686
-gstreamer1-plugins-bad-free-extras.x86_64
-gstreamer1-plugins-bad-free.i686
-gstreamer1-plugins-bad-free.x86_64
-gstreamer1-plugins-base.i686
-gstreamer1-plugins-base.x86_64
-gstreamer1-plugins-good.i686
-gstreamer1-plugins-good.x86_64
-gstreamer1-plugins-ugly-free.i686
-gstreamer1-plugins-ugly-free.x86_64
-gstreamer1.x86_64
-heroic
+gstreamer1-plugins-bad-free-extras
+gstreamer1-plugins-bad-free
+gstreamer1-plugins-base
+gstreamer1-plugins-good
+gstreamer1-plugins-ugly-free
+gstreamer1
 hplip
 i2c-tools
 initscripts
 inkscape
 inputplumber
 isomd5sum
-json-c.i686
-json-c.x86_64
+json-c
 kate
 kde-l10n
 kde-runtime
@@ -445,69 +430,48 @@ kernel
 kernel-modules
 kf6-kimageformats
 lact
-libaom.i686
-libaom.x86_64
-libasyncns.i686
-libasyncns.x86_64
+libaom
+libasyncns
 libavcodec-free
 libavdevice-free
 libavfilter-free
 libavformat-free
 libavutil-free
 liberation-narrow-fonts.noarch
-libexif.i686
-libexif.x86_64
-libgcc.i686
-libgcc.x86_64
+libexif
+libgcc
 libi2c
-libICE.i686
-libICE.x86_64
-libieee1284.i686
-libieee1284.x86_64
-libogg.i686
-libogg.x86_64
+libICE
+libieee1284
+libogg
 libportal
 libportal-gtk4
 libpostproc-free
 libreoffice
-libSM.i686
-libSM.x86_64
-libsndfile.i686
-libsndfile.x86_64
+libSM
+libsndfile
 libswresample-free
 libswscale-free
 libunity
-libuuid.i686
-libuuid.x86_64
-libva.i686
-libva.x86_64
-libvorbis.i686
-libvorbis.x86_64
-libwayland-client.i686
-libwayland-client.x86_64
-libwayland-server.i686
-libwayland-server.x86_64
-libXtst.i686
-libXtst.x86_64
+libuuid
+libva
+libvorbis
+libwayland-client
+libwayland-server
+libXtst
 livesys-scripts
-llvm-libs.i686
-llvm-libs.x86_64
+llvm-libs
 lutris
-mangohud.i686
-mangohud.x86_64
+mangohud
 mariadb-connector-c
 mariadb-embedded
 mariadb-server
 mediawriter
-memtest86+
-mesa-libGLU.i686
-mesa-libGLU.x86_64
+mesa-libGLU
 mesa-libOpenCL
 mesa-va-drivers
-mesa-va-drivers.i686
 mscore-fonts
 neofetch
-nobara-browser-policy
 nobara-controller-config
 nobara-login
 nobara-login-sysctl
@@ -515,22 +479,16 @@ nobara-repos
 nobara-updater
 nobara-driver-manager
 nobara-automount
-nobara-resolve-wizard
-nobara-resolve-runtime
 nobara-welcome
 noopenh264
-nss-mdns.i686
-nss-mdns.x86_64
+nss-mdns
 numactl
 nvidia-gpu-firmware
-ocl-icd.i686
-ocl-icd.x86_64
+ocl-icd
 okular
-opengamepadui
 openrgb
 openssl
-openssl-libs.i686
-openssl-libs.x86_64
+openssl-libs
 papirus-folders
 papirus-icon-theme
 papirus-icon-theme-dark
@@ -540,39 +498,28 @@ plasma-workspace-wallpapers
 plymouth-plugin-script
 power-profiles-daemon
 protonplus
-pulseaudio-libs.i686
-pulseaudio-libs.x86_64
+pulseaudio-libs
 python3-hid
 python3-vapoursynth
 qemu-device-display-qxl
-rpmfusion-free-release
-rpmfusion-nonfree-release
-ryzenadj
-samba-common-tools.x86_64
-samba-libs.x86_64
-samba-winbind-clients.x86_64
-samba-winbind-modules.x86_64
-samba-winbind.x86_64
-sane-backends-libs.i686
-sane-backends-libs.x86_64
+samba-common-tools
+samba-libs
+samba-winbind-clients
+samba-winbind-modules
+samba-winbind
+sane-backends-libs
+sane-backends-libs
 sddm-kcm
 sdgyrodsu
-steam
-syslinux
 system-config-language
-tcp_wrappers-libs.i686
-tcp_wrappers-libs.x86_64
+tcp_wrappers-libs
 timeshift
 umu-launcher
-unixODBC.i686
-unixODBC.x86_64
+unixODBC
 vapoursynth-tools
 vim
-vkBasalt.i686
-vkBasalt.x86_64
+vkBasalt
 vulkan-tools
-winehq-staging
-winetricks
 xwaylandvideobridge
 yumex
 zenity
